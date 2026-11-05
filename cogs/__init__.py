@@ -1,1 +1,1 @@
-# Discord bot feature extensions.\n
+# Discord bot feature extensions.
