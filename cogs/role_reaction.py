@@ -47,16 +47,7 @@ class RolePanel(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
         self.panels = load_panels()
-        self.group = app_commands.Group(name="role-panel", description="リアクションロールを管理")
-        self.group.add_command(self.create_command)
-        self.group.add_command(self.add_command)
-        self.group.add_command(self.remove_command)
-        bot.tree.add_command(self.group)
-
-    def cog_unload(self):
-        self.bot.tree.remove_command("role-panel", type=discord.AppCommandType.chat_input)
-
-    @app_commands.command(name="create", description="ロール選択パネルを作成")
+    @app_commands.command(name="role-panel-create", description="ロール選択パネルを作成")
     @app_commands.guild_only()
     @app_commands.default_permissions(manage_guild=True)
     async def create_command(self, interaction: discord.Interaction, channel: discord.TextChannel,
@@ -75,7 +66,7 @@ class RolePanel(commands.Cog):
         save_panels(self.panels)
         await interaction.response.send_message(f"パネルを作成しました: {message.jump_url}\nメッセージID: {message.id}", ephemeral=True)
 
-    @app_commands.command(name="add", description="パネルに絵文字とロールを登録")
+    @app_commands.command(name="role-panel-add", description="パネルに絵文字とロールを登録")
     @app_commands.guild_only()
     @app_commands.default_permissions(manage_guild=True)
     async def add_command(self, interaction: discord.Interaction, message_id: str,
@@ -100,7 +91,7 @@ class RolePanel(commands.Cog):
             return await interaction.response.send_message("登録に失敗しました。メッセージとBot権限を確認してください。", ephemeral=True)
         await interaction.response.send_message(f"{parsed} → {role.mention} を登録しました。", ephemeral=True)
 
-    @app_commands.command(name="remove", description="パネルから絵文字とロールの登録を削除")
+    @app_commands.command(name="role-panel-remove", description="パネルから絵文字とロールの登録を削除")
     @app_commands.guild_only()
     @app_commands.default_permissions(manage_guild=True)
     async def remove_command(self, interaction: discord.Interaction, message_id: str,
