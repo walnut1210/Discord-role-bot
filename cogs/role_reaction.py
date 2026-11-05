@@ -105,7 +105,9 @@ class RolePanel(commands.Cog):
         try:
             channel = self.bot.get_channel(panel["channel_id"]) or await self.bot.fetch_channel(panel["channel_id"])
             message = await channel.fetch_message(int(message_id))
-            await message.clear_reaction(discord.PartialEmoji.from_str(key))
+            # Remove only the bot's own reaction; clear_reaction() would erase every user's reaction.
+            if self.bot.user is not None:
+                await message.remove_reaction(discord.PartialEmoji.from_str(key), self.bot.user)
             del panel["roles"][key]
             await message.edit(embed=make_embed(panel))
             save_panels(self.panels)
