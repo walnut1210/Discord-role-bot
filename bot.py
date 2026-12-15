@@ -1,14 +1,6 @@
 import logging
 import os
 
-BRAND_TEXT = "Made by @.walnu_"
-
-
-def brand_text(value: str) -> str:
-    text = str(value)
-    return text if BRAND_TEXT in text else f"{text}\\n\\n{BRAND_TEXT}"
-
-
 import discord
 from discord.ext import commands
 from dotenv import load_dotenv
